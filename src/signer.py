@@ -13,7 +13,7 @@ def sign_file(file_path: str, priv_path: str, sig_path: str,
     La signature est ecrite (en binaire) dans sig_path.
     """
     private_key = load_private_key(priv_path, password)
-    digest = sha256_file(file_path)  # etape 1 : on hache le fichier
+    digest = bytes.fromhex(sha256_file(file_path))  # etape 1 : on hache le fichier
 
     signature = private_key.sign(    # etape 2 : on signe l'empreinte
         digest,
