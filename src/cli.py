@@ -5,6 +5,9 @@ import sys
 from pathlib import Path
 
 from src.hashing import sha256_file
+from src.keys import generate_keypair
+from src.signer import sign_file
+from src.verifier import verify_file
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -100,27 +103,24 @@ def main(argv: list[str] | None = None) -> int:
             print(f"SHA-256 ({args.file}) : {digest}")
             return 0
 
-        if args.command == "keygen":
-            # TODO: brancher avec src/keys.py de Luce
-            print("Commande 'keygen' prête, en attente de src/keys.py.", file=sys.stderr)
-            return 1
+                if args.command == "keygen":
+            generate_keypair(args.private, args.public, password=args.password)
+            print(f"Cles generees : {args.private} (privee) et {args.public} (publique)")
+            return 0
 
         if args.command == "sign":
             sig_path = args.output or f"{args.file}.sig"
-            # TODO: brancher avec src/signer.py de Luce
-            print(
-                f"Commande 'sign' prête (sortie prévue: {sig_path}), en attente de src/signer.py.",
-                file=sys.stderr,
-            )
-            return 1
+            sign_file(args.file, args.key, sig_path, password=args.password)
+            print(f"Signature creee : {sig_path}")
+            return 0
 
         if args.command == "verify":
             sig_path = args.signature or f"{args.file}.sig"
-            # TODO: brancher avec src/verifier.py de Luce
-            print(
-                f"Commande 'verify' prête (signature: {sig_path}), en attente de src/verifier.py.",
-                file=sys.stderr,
-            )
+            valid, message = verify_file(args.file, sig_path, args.key)
+            if valid:
+                print(message)
+                return 0
+            print(message, file=sys.stderr)
             return 1
 
     except FileNotFoundError as exc:
