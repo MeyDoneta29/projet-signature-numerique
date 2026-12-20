@@ -103,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"SHA-256 ({args.file}) : {digest}")
             return 0
 
-                if args.command == "keygen":
+        if args.command == "keygen":
             generate_keypair(args.private, args.public, password=args.password)
             print(f"Cles generees : {args.private} (privee) et {args.public} (publique)")
             return 0
