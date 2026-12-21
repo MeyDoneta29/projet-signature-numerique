@@ -27,7 +27,7 @@ def verify_file(file_path: str, sig_path: str, pub_path: str) -> tuple[bool, str
         return False, f"Fichier de signature introuvable : {sig_path}"
 
     try:
-        digest = sha256_file(file_path)  # on recalcule l'empreinte
+        digest = bytes.fromhex(sha256_file(file_path))  # on recalcule l'empreinte
     except FileNotFoundError:
         return False, f"Fichier a verifier introuvable : {file_path}"
 
